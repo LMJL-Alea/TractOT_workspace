@@ -1,11 +1,12 @@
-#Module produced by Nathan Decaux 
+# Module produced by Nathan Decaux
 
 import numpy as np
 import vtk
 from vtk.util.numpy_support import numpy_to_vtk
 from nibabel.affines import apply_affine
 
-def save_vtk(streamlines, output_vtk_path,scalar_dict=None,to_lps=True): 
+
+def save_vtk(streamlines, output_vtk_path, scalar_dict=None, to_lps=True):
     """
     Save streamlines to a VTK file format with optional scalar data.
 
@@ -32,14 +33,14 @@ def save_vtk(streamlines, output_vtk_path,scalar_dict=None,to_lps=True):
     None
         The function writes the data to disk but does not return a value.
     """
-    
+
     if to_lps:
         # ras (mm) to lps (mm)
         to_lps = np.eye(4)
         to_lps[0, 0] = -1
         to_lps[1, 1] = -1
-        streamlines=[apply_affine(to_lps, s) for s in streamlines]
-        
+        streamlines = [apply_affine(to_lps, s) for s in streamlines]
+
     polydata = vtk.vtkPolyData()
     points = vtk.vtkPoints()
     lines = vtk.vtkCellArray()
@@ -61,7 +62,7 @@ def save_vtk(streamlines, output_vtk_path,scalar_dict=None,to_lps=True):
         for scalar_name, scalar_values in scalar_dict.items():
             if isinstance(scalar_values, list):
                 scalar_values = np.concatenate(scalar_values)
-            #vtk_array = numpy_to_vtk(scalar_values.flatten(), deep=True)
+            # vtk_array = numpy_to_vtk(scalar_values.flatten(), deep=True)
             vtk_array = numpy_to_vtk(np.vstack(scalar_values), deep=True)
             vtk_array.SetName(scalar_name)
             polydata.GetPointData().AddArray(vtk_array)

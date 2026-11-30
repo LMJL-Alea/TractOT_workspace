@@ -5,6 +5,7 @@ description = "TracOT_workspace is a uv workspace to perform tractometry is an O
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "TractOT",
     "dipy>=1.12.1",
     "matplotlib>=3.11.2",
     "nibabel>=5.4.2",
@@ -14,10 +15,10 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "vtk>=9.7.1",
-    "TractOT",
     "seaborn>=0.13.2",
     "fury<=1.0.0",
     "tractseg>=2.10",
+    "pre-commit>=4.7.0",
 ]
 
 [tool.uv.sources]
